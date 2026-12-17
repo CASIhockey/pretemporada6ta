@@ -1,0 +1,17 @@
+{
+  "name": "Pretemporada CASI Hockey",
+  "short_name": "CASI Hockey",
+  "description": "Rutina, registro de entrenamientos y tanque del equipo.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef6fa",
+  "theme_color": "#0a4a66",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

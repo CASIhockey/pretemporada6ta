@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pretemporada CASI</title>
+<meta name="theme-color" content="#0a4a66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CASI Hockey">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: una columna pensada para el celular. Cabecera verde con las marcas de la cancha,
+   cuatro pasos en orden (nombre, día, si entrenó, PSE) y un resumen fijo antes de enviar. */
+:root {
+  --paper: #eef6fa;
+  --surface: #ffffff;
+  --ink: #0f2a36;
+  --ink-soft: #4a6572;
+  --line: #c5dce6;
+  --turf: #0c7ea3;
+  --turf-fg: #ffffff;
+  --turf-soft: #d8eef6;
+  --hero-bg: #0a4a66;
+  --hero-fg: #f0f9fc;
+  --danger: #b3362b;
+  --star: #d9920b;
+  --b0: #6f869b; --b0-fg: #ffffff;
+  --b1: #2f8f60; --b1-fg: #ffffff;
+  --b2: #a3c43d; --b2-fg: #1a2308;
+  --b3: #eab42a; --b3-fg: #261b00;
+  --b4: #cf5f12; --b4-fg: #ffffff;
+  --b5: #c0332d; --b5-fg: #ffffff;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0a1a22;
+    --surface: #102632;
+    --ink: #e6f3f8;
+    --ink-soft: #9db8c4;
+    --line: #25424f;
+    --turf: #39b8dc;
+    --turf-fg: #04202b;
+    --turf-soft: #17394a;
+    --hero-bg: #08303f;
+    --hero-fg: #eaf6fa;
+    --danger: #ff8a7d;
+    --star: #f4c542;
+    --b0: #8ea5ba; --b0-fg: #0a1a22;
+    --b1: #52c08a; --b1-fg: #0a1a22;
+    --b2: #aed350; --b2-fg: #0a1a22;
+    --b3: #f1be3d; --b3-fg: #0a1a22;
+    --b4: #f28d40; --b4-fg: #0a1a22;
+    --b5: #f1625a; --b5-fg: #0a1a22;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.45 var(--font-body);
+}
+button, input, textarea { font: inherit; color: inherit; }
+
+/* ---------- Cabecera ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  padding-block: 28px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.hero-inner { position: relative; max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+.logo { flex: none; width: 88px; height: 88px; border-radius: 50%; background: #ffffff; padding: 3px; }
+.hero-text { min-width: 0; }
+.hero svg {
+  position: absolute; right: -40px; bottom: -34px; width: 300px; height: auto;
+  color: var(--hero-fg); opacity: .2; pointer-events: none;
+}
+.eyebrow {
+  margin: 0 0 6px;
+  font: 600 13px/1 var(--font-body);
+  letter-spacing: .14em; text-transform: uppercase;
+  opacity: .8;
+}
+h1 {
+  margin: 0 0 8px;
+  font: 700 clamp(21px, 6.3vw, 34px)/1.05 var(--font-display);
+  letter-spacing: .01em; text-transform: uppercase; overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.lead { margin: 0; max-width: 34ch; opacity: .9; }
+
+/* ---------- Pasos ---------- */
+main {
+  max-width: 520px; margin: 0 auto;
+  padding-block: 20px 120px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.step { margin: 0 0 28px; min-width: 0; }
+.step[hidden] { display: none; }
+.step h2 {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 12px;
+  font: 700 24px/1.1 var(--font-display);
+  letter-spacing: .02em; text-transform: uppercase;
+}
+.n {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--turf); color: var(--turf-fg);
+  font: 700 16px/1 var(--font-display);
+}
+.hint { margin: -4px 0 12px; color: var(--ink-soft); font-size: 15px; }
+
+label.field { display: block; margin: 0 0 6px; font-weight: 600; font-size: 15px; }
+input[type="text"], input[type="password"], textarea {
+  width: 100%;
+  padding: 13px 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  min-height: 48px;
+}
+textarea { resize: vertical; min-height: 84px; }
+input[type="text"]:focus, input[type="password"]:focus, textarea:focus { outline: 3px solid var(--turf); outline-offset: 1px; border-color: var(--turf); }
+
+/* ---------- Calendario ---------- */
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
+.opt {
+  min-height: 52px; padding: 6px 8px;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px;
+  font-weight: 600; font-size: 16px; cursor: pointer;
+}
+.opt[aria-pressed="true"] { background: var(--turf); border-color: var(--turf); color: var(--turf-fg); }
+.opt:focus-visible { outline: 3px solid var(--turf); outline-offset: 2px; }
+.sub-label { margin: 0 0 8px; font-weight: 600; font-size: 15px; }
+
+/* ---------- ¿Entrenó? ---------- */
+.yn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.yn label {
+  display: grid; place-items: center; text-align: center;
+  min-height: 56px; padding: 10px;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px;
+  font-weight: 600; cursor: pointer;
+}
+.yn input { position: absolute; opacity: 0; pointer-events: none; }
+.yn label.is-on { background: var(--turf); border-color: var(--turf); color: var(--turf-fg); }
+.yn label:focus-within { outline: 3px solid var(--turf); outline-offset: 2px; }
+
+/* ---------- Escala PSE ---------- */
+.pse { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.pse legend { padding: 0; }
+.row {
+  position: relative;
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: start;
+  padding: 10px 12px 10px 8px;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px;
+  cursor: pointer;
+}
+.row input { position: absolute; opacity: 0; pointer-events: none; }
+.row:focus-within { outline: 3px solid var(--turf); outline-offset: 2px; }
+.row.is-on { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.num {
+  display: grid; place-items: center; height: 44px; border-radius: 8px;
+  font: 700 26px/1 var(--font-display); font-variant-numeric: tabular-nums;
+}
+.row[data-band="0"] .num { background: var(--b0); color: var(--b0-fg); }
+.row[data-band="1"] .num { background: var(--b1); color: var(--b1-fg); }
+.row[data-band="2"] .num { background: var(--b2); color: var(--b2-fg); }
+.row[data-band="3"] .num { background: var(--b3); color: var(--b3-fg); }
+.row[data-band="4"] .num { background: var(--b4); color: var(--b4-fg); }
+.row[data-band="5"] .num { background: var(--b5); color: var(--b5-fg); }
+.txt { min-width: 0; }
+.txt strong { display: block; font-weight: 600; line-height: 1.2; }
+.txt small { display: block; color: var(--ink-soft); font-size: 14px; line-height: 1.35; margin-top: 3px; }
+.txt small.feel { margin-top: 5px; }
+.txt small.feel b { color: var(--ink); font-weight: 600; }
+.src { margin: 12px 0 0; color: var(--ink-soft); font-size: 13px; }
+
+/* ---------- Barra de envío ---------- */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  background: var(--surface); border-top: 1.5px solid var(--line);
+  padding-top: 12px;
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bar-inner { max-width: 520px; margin: 0 auto; display: grid; gap: 8px; }
+.summary { margin: 0; font-size: 14px; color: var(--ink-soft); min-height: 2.6em; }
+.summary b { color: var(--ink); font-weight: 600; }
+.send {
+  min-height: 52px; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--turf); color: var(--turf-fg);
+  font: 700 22px/1 var(--font-display); letter-spacing: .04em; text-transform: uppercase;
+}
+.send:disabled { background: var(--line); color: var(--ink-soft); cursor: default; }
+.send:focus-visible, .again:focus-visible {
+  outline: 3px solid var(--turf); outline-offset: 2px;
+}
+.error { margin: 0; color: var(--danger); font-weight: 600; }
+
+/* ---------- Pestañas ---------- */
+.tabs {
+  background: var(--surface);
+  border-bottom: 1.5px solid var(--line);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.tabs-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tab {
+  min-height: 50px; padding: 0 4px;
+  background: none; border: 0; border-bottom: 3px solid transparent;
+  font-weight: 600; font-size: 15px; cursor: pointer; color: var(--ink-soft);
+}
+.tab[aria-pressed="true"] { color: var(--turf); border-bottom-color: var(--turf); }
+.tab:focus-visible { outline: 3px solid var(--turf); outline-offset: -3px; }
+
+/* ---------- Tanque ---------- */
+.board-h { margin: 0 0 8px; font: 700 28px/1.1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
+.tank {
+  margin: 0 0 16px; padding: 14px 14px 16px; text-align: center;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px;
+}
+.tank svg { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto; }
+.g-seg { fill: none; }
+.g-s0 { stroke: var(--b5); } .g-s1 { stroke: var(--b4); } .g-s2 { stroke: var(--b3); } .g-s3 { stroke: var(--b1); }
+.g-tick { stroke: var(--ink-soft); stroke-width: 2; stroke-linecap: round; }
+.g-txt { fill: var(--ink-soft); font: 600 13px var(--font-body); letter-spacing: .08em; }
+.g-needle { fill: var(--ink); }
+.g-hub-in { fill: var(--surface); }
+.needle { transition: transform 1.5s cubic-bezier(.2, .9, .25, 1.12); }
+.board-status { margin: 0 0 12px; color: var(--ink-soft); }
+.board-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.p {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
+  padding: 12px 14px; min-width: 0;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px;
+}
+.p.me { border-color: var(--turf); box-shadow: inset 0 0 0 1.5px var(--turf); }
+.p-name { font-weight: 600; overflow-wrap: anywhere; }
+.p-count { font: 700 24px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.p-stars { grid-column: 1 / -1; color: var(--star); letter-spacing: .06em; font-size: 17px; line-height: 1.25; word-break: break-all; }
+.p-none { grid-column: 1 / -1; color: var(--ink-soft); font-size: 14px; }
+.done-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.done-actions .again { margin-top: 0; }
+.done-stars { font-weight: 600; }
+
+/* ---------- Rutina ---------- */
+.r-card { margin: 4px 0 16px; padding: 14px 14px 8px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; }
+.r-title { margin: 0 0 4px; font: 700 28px/1.1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
+.r-meta { margin: 0 0 12px; color: var(--ink-soft); font-size: 15px; }
+.r-ej { margin: 0 0 14px; padding: 9px 11px; background: var(--turf-soft); border-radius: 8px; font-size: 14px; }
+.r-block { margin: 0 0 12px; }
+.r-block h4 { margin: 0 0 4px; font: 700 18px/1.1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--turf); }
+.r-list { list-style: none; margin: 0; padding: 0; }
+.r-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.r-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--turf-soft); font: 700 16px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.r-name { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.r-det { display: block; color: var(--ink-soft); font-size: 15px; }
+.r-nota { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 14px; }
+.r-video { align-self: center; padding: 8px 10px; border: 1.5px solid var(--turf); border-radius: 999px; color: var(--turf); font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.r-video:hover, .r-video:focus-visible { background: var(--turf-soft); }
+.r-tipo { margin: 4px 0 12px; padding: 7px 12px; background: var(--turf); color: var(--turf-fg); border-radius: 8px; font: 700 20px/1.1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+.r-tipo ~ .r-tipo { margin-top: 20px; }
+.r-group { margin: 6px 0 4px; padding: 6px 0 2px 12px; border-left: 4px solid var(--turf); background: linear-gradient(90deg, var(--turf-soft), transparent 70%); border-radius: 0 8px 8px 0; }
+.r-group-h { margin: 0; font: 700 14px/1.2 var(--font-body); letter-spacing: .05em; text-transform: uppercase; color: var(--turf); }
+.r-group .r-list li:first-child { border-top: 0; }
+.r-pausa { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; color: var(--ink-soft); font-size: 14px; font-weight: 600; }
+.r-pausa::before, .r-pausa::after { content: ''; flex: 1; border-top: 2px dashed var(--line); }
+.r-micro { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 14px; }
+.r-videos { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.r-videos .r-video { align-self: auto; }
+.r-tip { margin-top: 4px; }
+.r-tip summary { display: inline-block; padding: 4px 0; color: var(--turf); font-weight: 600; font-size: 14px; cursor: pointer; }
+.r-tip p { margin: 4px 0 6px; padding-left: 10px; border-left: 3px solid var(--turf-soft); color: var(--ink-soft); font-size: 14px; }
+.r-modo { margin: 0 0 14px; }
+.r-modo .sub-label { margin-top: 0; }
+.r-peso { grid-column: 2 / -1; margin-top: 0; }
+.r-peso summary { display: inline-block; padding: 4px 0; color: var(--turf); font-weight: 600; font-size: 14px; cursor: pointer; }
+.r-peso-box { margin: 4px 0 8px; padding: 10px; background: var(--turf-soft); border-radius: 10px; }
+.r-peso-prev { margin: 0 0 8px; font-size: 14px; color: var(--ink-soft); }
+.r-peso-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.r-peso-row label { display: grid; gap: 2px; font-size: 13px; color: var(--ink-soft); }
+.r-peso-row input { width: 76px; min-height: 44px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: 600 16px var(--font-body); text-align: center; }
+.r-peso-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.r-peso-acc button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--turf); background: var(--turf); color: var(--turf-fg); font: 600 15px var(--font-body); cursor: pointer; }
+.r-peso-acc button.sec { background: transparent; color: var(--turf); }
+.r-peso-msg { font-size: 14px; font-weight: 600; }
+.r-nombre { margin: 0 0 14px; }
+.r-nombre .r-peso-prev { margin: 6px 0 0; }
+.r-nombre input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: 500 16px var(--font-body); }
+.r-vacio { margin: 0 0 16px; padding: 14px; background: var(--surface); border: 1.5px dashed var(--line); border-radius: 12px; color: var(--ink-soft); }
+.r-go { width: 100%; margin: 4px 0 16px; }
+
+/* ---------- Listo ---------- */
+.done { text-align: center; padding-top: 24px; }
+.done[hidden] { display: none; }
+.check {
+  width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--turf); color: var(--turf-fg);
+}
+.check svg { width: 36px; height: 36px; }
+.done h2 { margin: 0 0 8px; font: 700 34px/1 var(--font-display); text-transform: uppercase; text-wrap: balance; }
+.done p { margin: 0 auto 8px; max-width: 34ch; }
+.again {
+  margin-top: 16px; min-height: 48px; padding: 0 22px; border-radius: 12px; cursor: pointer;
+  background: var(--surface); border: 1.5px solid var(--ink); font-weight: 600;
+}
+.preview-note { color: var(--ink-soft); font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) { .needle { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .row, .opt, .yn label { transition: background-color .12s, border-color .12s; }
+}
+@media (max-width: 380px) {
+  .logo { width: 72px; height: 72px; }
+  .hero-inner { gap: 12px; }
+  .row { grid-template-columns: 46px minmax(0, 1fr); gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <img class="logo" alt="Escudo del club CASI" width="88" height="88" src="icons/escudo.png">
+    <div class="hero-text">
+      <p class="eyebrow">Hockey · Pretemporada</p>
+      <h1>Registro de entrenamientos</h1>
+      <p class="lead">Cargá cada día de pretemporada y cómo lo sentiste. Te lleva menos de un minuto.</p>
+    </div>
+  </div>
+  <!-- Marcas de la cancha: línea central, línea de 23 m y círculo -->
+  <svg viewBox="0 0 300 200" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+    <rect x="6" y="6" width="288" height="188" rx="4"/>
+    <line x1="150" y1="6" x2="150" y2="194"/>
+    <line x1="78" y1="6" x2="78" y2="194"/>
+    <path d="M6 54 A 78 78 0 0 1 6 146"/>
+    <circle cx="150" cy="100" r="5" fill="currentColor"/>
+  </svg>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="tabs-inner">
+    <button type="button" class="tab" id="tab-rutina" aria-pressed="true">Rutina</button>
+    <button type="button" class="tab" id="tab-cargar" aria-pressed="false">Cargar mi día</button>
+    <button type="button" class="tab" id="tab-board" aria-pressed="false">Tanque</button>
+  </div>
+</nav>
+
+<main id="app">
+  <form id="form" novalidate>
+
+    <section class="step" aria-labelledby="h-nombre">
+      <h2 id="h-nombre"><span class="n">1</span>Quién sos</h2>
+      <label class="field" for="nombre">Nombre y apellido</label>
+      <input id="nombre" type="text" autocomplete="name" maxlength="80" placeholder="Ej.: Lucía Pérez">
+    </section>
+
+    <section class="step" aria-labelledby="h-dia">
+      <h2 id="h-dia"><span class="n">2</span>Qué día fue</h2>
+      <p class="hint">Tocá la semana de la pretemporada y después el día.</p>
+      <p class="sub-label" id="lbl-semana">Semana</p>
+      <div class="opts" id="semanas" role="group" aria-labelledby="lbl-semana"></div>
+      <div id="dias-wrap" hidden>
+        <p class="sub-label" id="lbl-dia">Día</p>
+        <div class="opts" id="dias" role="group" aria-labelledby="lbl-dia"></div>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="h-hizo">
+      <h2 id="h-hizo"><span class="n">3</span>¿Entrenaste ese día?</h2>
+      <div class="yn" role="radiogroup" aria-labelledby="h-hizo">
+        <label id="lbl-si"><input type="radio" name="hizo" value="si">Sí, entrené</label>
+        <label id="lbl-no"><input type="radio" name="hizo" value="no">No pude entrenar</label>
+      </div>
+    </section>
+
+    <section class="step" id="step-pse" aria-labelledby="h-pse" hidden>
+      <h2 id="h-pse"><span class="n">4</span>Qué tan duro fue</h2>
+      <p class="hint">PSE: percepción subjetiva del esfuerzo. Pensá en toda la sesión, no solo en el final. Tocá el número que mejor la describe.</p>
+      <fieldset class="pse" id="pse-list">
+        <legend class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Escala PSE de 0 a 10</legend>
+      </fieldset>
+    </section>
+
+    <section class="step" id="step-nota" aria-labelledby="h-nota" hidden>
+      <label class="field" id="h-nota" for="nota">Comentario (opcional)</label>
+      <textarea id="nota" maxlength="300"></textarea>
+    </section>
+
+  </form>
+
+  <section class="done" id="done" hidden aria-live="polite">
+    <div class="check">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h2 id="done-title"></h2>
+    <p id="done-text"></p>
+    <p class="done-stars" id="done-stars" hidden></p>
+    <p class="preview-note" id="done-preview" hidden>Vista previa: este envío no se guardó en ningún Google Sheets.</p>
+    <div class="done-actions">
+      <button type="button" class="again" id="again">Cargar otro día</button>
+      <button type="button" class="again" id="ver-estrellas">Ver el tanque</button>
+    </div>
+  </section>
+
+  <section id="rutina" hidden>
+    <h2 class="board-h">Rutina</h2>
+    <p class="hint">Elegí la semana y el día para ver los ejercicios de ese entrenamiento.</p>
+    <p class="sub-label" id="lbl-r-semana">Semana</p>
+    <div class="opts" id="r-semanas" role="group" aria-labelledby="lbl-r-semana"></div>
+    <p class="sub-label" id="lbl-r-dia">Día</p>
+    <div class="opts" id="r-dias" role="group" aria-labelledby="lbl-r-dia"></div>
+    <div id="r-detalle" aria-live="polite"></div>
+  </section>
+
+  <section id="board" hidden aria-live="polite">
+    <h2 class="board-h">Tanque del equipo</h2>
+    <p class="hint">Cada entrenamiento que cargamos llena un poco el tanque. Se llena del todo cuando las 18 hacemos los 12 estímulos de la pretemporada.</p>
+    <div class="tank">
+      <div id="tank-big"></div>
+    </div>
+    <p class="board-status" id="board-status"></p>
+    <ul class="board-list" id="board-list"></ul>
+    <p class="preview-note" id="board-preview" hidden>Vista previa: son nombres de ejemplo.</p>
+  </section>
+</main>
+
+<div class="bar" id="bar">
+  <div class="bar-inner">
+    <p class="error" id="error" role="alert" hidden></p>
+    <p class="summary" id="summary"></p>
+    <button type="button" class="send" id="send" disabled>Enviar registro</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ================== CONFIGURACIÓN ==================
+  // Pegá acá la URL de la implementación de Apps Script (termina en /exec).
+  // Si queda vacía, la app funciona en modo vista previa (no guarda nada).
+  var API_URL = '';
+  // ===================================================
+
+  function hayApi() { return /^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL); }
+  function apiGet(accion) {
+    return fetch(API_URL + '?action=' + encodeURIComponent(accion) + '&t=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.error) throw new Error(j.error); return j; });
+  }
+  function apiPost(datos) {
+    // text/plain evita el "preflight" CORS, que Apps Script no responde.
+    return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.error) throw new Error(j.error); return j; });
+  }
+
+  var PSE = [
+    [0, 'Nada de esfuerzo', 'No sentí que estuviera entrenando. Estuve descansando o prácticamente sin moverme.', 'Cuerpo totalmente relajado. Sin cansancio.'],
+    [1, 'Casi nada', 'Me moví un poco, pero fue súper tranqui. Podía hacer muchísimo más sin ningún problema.', 'No me agité, no sentí las piernas cansadas y podía hablar normalmente.'],
+    [2, 'Muy fácil', 'El entrenamiento estuvo re liviano. Sentí que trabajé, pero no me costó nada hacerlo.', 'Respiración normal o apenas acelerada. Podía seguir bastante tiempo.'],
+    [3, 'Fácil', 'Me moví bastante, pero estaba cómoda. Sentí que estaba trabajando sin exigirme demasiado.', 'Un poquito de agitación, pero podía hablar y moverme sin problemas.'],
+    [4, 'Tranqui, pero activa', 'Ya empecé a sentir el entrenamiento. Tuve que ponerle ganas, pero lo llevé bien.', 'Respiración más rápida. Algunas piernas empezaban a sentirse trabajadas. Podía seguir sin problema.'],
+    [5, 'Exigente', 'Me costó un poco. Tuve que concentrarme y esforzarme para mantener el ritmo, pero podía cumplir con todo.', 'Respiración agitada, transpiración y cansancio muscular moderado. Podía hablar, aunque con algunas pausas.'],
+    [6, 'Intenso', 'Fue bastante exigente. Hubo momentos en los que pensé \'uff, esto cuesta\'. Tuve que esforzarme para no bajar el ritmo.', 'Me faltaba un poco el aire, sentía las piernas cargadas y necesitaba recuperar entre ejercicios.'],
+    [7, 'Muy intenso', 'Me costó bastante. Sentí que estaba trabajando fuerte y tuve que poner todo para terminar los ejercicios.', 'Respiración muy acelerada, piernas pesadas y bastante cansancio. Hablar se hacía difícil mientras trabajaba.'],
+    [8, 'Durísimo', 'Fue un entrenamiento muy pesado. En varios momentos sentí que estaba llegando a mi límite y necesitaba descansar.', 'Muchísima agitación, fatiga muscular importante y necesidad de pausas para poder continuar.'],
+    [9, 'Casi al máximo', 'Sentí que no podía dar mucho más. Estaba haciendo un esfuerzo enorme y necesitaba parar o recuperar.', 'Respiración muy exigida, músculos muy fatigados y prácticamente sin resto para continuar al mismo ritmo.'],
+    [10, 'Máximo esfuerzo', 'Fue lo máximo que podía dar en ese momento. No podía mantener ese esfuerzo ni un poquito más.', 'Sensación de esfuerzo extremo. Necesitaba detenerme y recuperarme.']
+  ];
+  // Escala de colores de la app: verde, lima, amarillo, naranja, rojo (de a dos números)
+  function banda(n) { return n === 0 ? 0 : Math.ceil(n / 2); }
+
+  // Estímulos de la pretemporada y jugadoras del plantel (cambiar acá si varían)
+  var ESTIMULOS = 12;
+  var JUGADORAS = 18;
+
+  // Días de entrenamiento de cada semana: 4 semanas con 3 días (el Día 3 es opcional).
+  var SESIONES_POR_SEMANA = [3, 3, 3, 3];
+  function etiquetaDia(d) { return d === 3 ? 'Día 3 (opcional)' : 'Día ' + d; }
+
+  var state = { nombre: '', semana: 0, dia: 0, hizo: null, pse: null, done: false, view: 'rutina' };
+
+  function $(id) { return document.getElementById(id); }
+  function nombreSesion() { return 'Semana ' + state.semana + ', ' + etiquetaDia(state.dia); }
+
+  // Recordar el nombre en este celular (si el navegador lo permite)
+  try { state.nombre = localStorage.getItem('pretemp_nombre') || ''; } catch (e) {}
+  $('nombre').value = state.nombre;
+  function recordarNombre(v) {
+    var limpio = String(v || '').replace(/\s+/g, ' ').trim();
+    try { if (limpio) localStorage.setItem('pretemp_nombre', limpio); } catch (e) {}
+  }
+
+  // ---------- Semana y día ----------
+  function opcion(texto, activo, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.textContent = texto;
+    b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  function actualizarPresionados() {
+    document.querySelectorAll('#semanas .opt').forEach(function (b, i) {
+      b.setAttribute('aria-pressed', state.semana === i + 1 ? 'true' : 'false');
+    });
+    document.querySelectorAll('#dias .opt').forEach(function (b, i) {
+      b.setAttribute('aria-pressed', state.dia === i + 1 ? 'true' : 'false');
+    });
+  }
+  function construirDias() {
+    var cont = $('dias');
+    cont.textContent = '';
+    $('dias-wrap').hidden = !state.semana;
+    if (!state.semana) return;
+    for (var d = 1; d <= SESIONES_POR_SEMANA[state.semana - 1]; d++) {
+      cont.appendChild(opcion(etiquetaDia(d), state.dia === d, (function (n) {
+        return function () { state.dia = n; actualizarPresionados(); sync(); };
+      })(d)));
+    }
+  }
+  SESIONES_POR_SEMANA.forEach(function (n, i) {
+    $('semanas').appendChild(opcion('Semana ' + (i + 1), false, function () {
+      if (state.semana !== i + 1) { state.semana = i + 1; state.dia = 0; }
+      construirDias(); actualizarPresionados(); sync();
+    }));
+  });
+
+  // ---------- Escala PSE ----------
+  var lista = $('pse-list');
+  PSE.forEach(function (p) {
+    var l = document.createElement('label');
+    l.className = 'row';
+    l.dataset.band = banda(p[0]);
+    var inp = document.createElement('input');
+    inp.type = 'radio'; inp.name = 'pse'; inp.value = p[0];
+    var num = document.createElement('span'); num.className = 'num'; num.textContent = p[0];
+    var txt = document.createElement('span'); txt.className = 'txt';
+    var st = document.createElement('strong'); st.textContent = p[1];
+    var sm = document.createElement('small'); sm.textContent = p[2];
+    var fe = document.createElement('small'); fe.className = 'feel';
+    var fb = document.createElement('b'); fb.textContent = '¿Cómo lo sentís? ';
+    fe.appendChild(fb); fe.appendChild(document.createTextNode(p[3]));
+    txt.appendChild(st); txt.appendChild(sm); txt.appendChild(fe);
+    l.appendChild(inp); l.appendChild(num); l.appendChild(txt);
+    lista.appendChild(l);
+  });
+  lista.addEventListener('change', function (e) {
+    if (e.target.name !== 'pse') return;
+    state.pse = Number(e.target.value);
+    Array.prototype.forEach.call(lista.children, function (r) {
+      if (r.classList) r.classList.toggle('is-on', r.querySelector && r.querySelector('input') && r.querySelector('input').checked);
+    });
+    sync();
+  });
+
+  // ---------- Sí / No ----------
+  document.querySelectorAll('input[name="hizo"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      state.hizo = r.value === 'si';
+      $('lbl-si').classList.toggle('is-on', state.hizo === true);
+      $('lbl-no').classList.toggle('is-on', state.hizo === false);
+      $('step-pse').hidden = !state.hizo;
+      $('step-nota').hidden = false;
+      $('h-nota').textContent = state.hizo ? 'Comentarios o molestias (opcional)' : 'Motivo (opcional)';
+      $('nota').placeholder = state.hizo ? 'Ej.: me dolió el gemelo derecho' : 'Ej.: estuve con gripe';
+      sync();
+    });
+  });
+
+  $('nombre').addEventListener('input', function () {
+    state.nombre = $('nombre').value.replace(/\s+/g, ' ').trim();
+    recordarNombre(state.nombre);
+    sync();
+  });
+
+  // ---------- Estado del botón y resumen ----------
+  function faltante() {
+    var f = [];
+    if (state.nombre.length < 3) f.push('tu nombre');
+    if (!state.semana) f.push('la semana');
+    else if (!state.dia) f.push('el día');
+    if (state.hizo === null) f.push('si entrenaste');
+    else if (state.hizo && state.pse === null) f.push('el PSE');
+    return f;
+  }
+  function sync() {
+    var f = faltante();
+    $('send').disabled = f.length > 0;
+    var s = $('summary');
+    s.textContent = '';
+    if (f.length) {
+      s.textContent = 'Falta: ' + f.join(', ') + '.';
+      return;
+    }
+    var b = document.createElement('b');
+    var detalle = state.hizo
+      ? 'PSE ' + state.pse + ' (' + PSE[state.pse][1] + ')'
+      : 'No entrenaste';
+    b.textContent = state.nombre + ' · Semana ' + state.semana + ' · ' + etiquetaDia(state.dia);
+    s.appendChild(b);
+    s.appendChild(document.createTextNode(' · ' + detalle));
+  }
+
+  // ---------- Envío ----------
+  function mostrarError(msg) {
+    var e = $('error');
+    e.textContent = msg; e.hidden = !msg;
+  }
+  function terminado(res, enPreview) {
+    try { localStorage.setItem('pretemp_nombre', state.nombre); } catch (e) {}
+    var primero = state.nombre.split(' ')[0];
+    $('done-title').textContent = '¡Listo, ' + primero + '!';
+    var txt = state.hizo
+      ? 'Registramos tu entrenamiento de la ' + nombreSesion() + ' con PSE ' + state.pse + '.'
+      : 'Registramos que en la ' + nombreSesion() + ' no pudiste entrenar.';
+    if (res && res.actualizado) txt += ' Ya tenías esa sesión cargada, así que la actualizamos.';
+    $('done-text').textContent = txt;
+    $('done-preview').hidden = !enPreview;
+
+    var ds = $('done-stars');
+    if (state.hizo && res && typeof res.estrellas === 'number') {
+      ds.textContent = 'Ya llevás ' + Math.min(res.estrellas, ESTIMULOS) + ' de ' + ESTIMULOS + ' entrenamientos.';
+      ds.hidden = false;
+    } else {
+      ds.hidden = true;
+    }
+
+    state.done = true;
+    showView('cargar');
+  }
+
+  // ---------- Pestañas ----------
+  function showView(v) {
+    state.view = v;
+    var cargar = v === 'cargar';
+    $('form').hidden = !cargar || state.done;
+    $('done').hidden = !cargar || !state.done;
+    $('bar').hidden = !cargar || state.done;
+    $('rutina').hidden = v !== 'rutina';
+    $('board').hidden = v !== 'board';
+    $('tab-cargar').setAttribute('aria-pressed', cargar ? 'true' : 'false');
+    $('tab-rutina').setAttribute('aria-pressed', v === 'rutina' ? 'true' : 'false');
+    $('tab-board').setAttribute('aria-pressed', v === 'board' ? 'true' : 'false');
+    if (v === 'rutina') pintarRutina();
+    if (v === 'board') cargarBoard();
+    window.scrollTo(0, 0);
+  }
+  $('tab-cargar').addEventListener('click', function () { showView('cargar'); });
+  $('tab-rutina').addEventListener('click', function () { showView('rutina'); });
+  $('tab-board').addEventListener('click', function () { showView('board'); });
+  $('ver-estrellas').addEventListener('click', function () { showView('board'); });
+
+  // ---------- Rutina ----------
+  // En la app real los ejercicios salen de la hoja "Rutina" del Google Sheets.
+  // RUTINAS_EJEMPLO solo se usa en la vista previa, fuera de Apps Script.
+  var RUTINAS = null;      // se carga desde la hoja "Rutina"
+  var rutinaError = false;
+  var RUTINAS_EJEMPLO = {
+    '1.1': { ejemplo: true, tipos: [
+      { nombre: 'GIMNASIO', bloques: [
+        { nombre: 'Entrada en calor', grupos: [
+          { etiqueta: '', pausa: '', ejercicios: [
+            { n: 'Trote suave', d: '8 minutos' },
+            { n: 'Movilidad de cadera', d: '2 series de 10 por lado' }
+          ] }
+        ] },
+        { nombre: 'Parte principal', grupos: [
+          { etiqueta: 'A', pausa: '2 minutos', ejercicios: [
+            { n: 'Sentadilla con peso corporal', d: '3 series de 12 repeticiones', v: 'https://www.youtube.com/results?search_query=sentadilla+con+peso+corporal+tecnica', nota: 'Pausa de 45 segundos entre series.' },
+            { n: 'Puente de glúteos', d: '3 series de 15 repeticiones' }
+          ] },
+          { etiqueta: 'B', pausa: '2 minutos', ejercicios: [
+            { n: 'Zancadas caminando', d: '3 series de 10 por pierna' },
+            { n: 'Plancha frontal', d: '3 series de 30 segundos' }
+          ] }
+        ] }
+      ] },
+      { nombre: 'RESISTENCIA', bloques: [
+        { nombre: 'Parte principal', grupos: [
+          { etiqueta: '', pausa: '', ejercicios: [
+            { n: 'Trote continuo', d: '15 minutos', nota: 'A ritmo que puedas sostener hablando.' }
+          ] }
+        ] },
+        { nombre: 'Vuelta a la calma', grupos: [
+          { etiqueta: '', pausa: '', ejercicios: [
+            { n: 'Elongación de piernas y espalda', d: '5 minutos' }
+          ] }
+        ] }
+      ] }
+    ] },
+    '1.2': { ejemplo: true, tipos: [
+      { nombre: 'GIMNASIO', bloques: [
+        { nombre: 'Parte principal', grupos: [
+          { etiqueta: 'A', pausa: '90 segundos', ejercicios: [
+            { n: 'Saltos al cajón', d: '3 series de 8 repeticiones' },
+            { n: 'Aceleraciones', d: '6 de 20 metros' }
+          ] }
+        ] }
+      ] }
+    ] },
+    '2.1': { ejemplo: true, tipos: [
+      { nombre: 'RESISTENCIA', bloques: [
+        { nombre: 'Parte principal', grupos: [
+          { etiqueta: '', pausa: '', ejercicios: [
+            { n: 'Intervalos 4 x 3 minutos', d: 'Pausa de 1 minuto entre intervalos' }
+          ] }
+        ] }
+      ] }
+    ] }
+  };
+
+  var rut = { semana: 1, dia: 1, modo: 'gym' };   // modo: 'gym' (con gimnasio) o 'casa' (sin elementos)
+
+  function rutinaMarcar() {
+    document.querySelectorAll('#r-semanas .opt').forEach(function (b, i) {
+      b.setAttribute('aria-pressed', rut.semana === i + 1 ? 'true' : 'false');
+    });
+    document.querySelectorAll('#r-dias .opt').forEach(function (b, i) {
+      b.setAttribute('aria-pressed', rut.dia === i + 1 ? 'true' : 'false');
+    });
+  }
+  function rutinaDias() {
+    var cont = $('r-dias');
+    cont.textContent = '';
+    for (var d = 1; d <= SESIONES_POR_SEMANA[rut.semana - 1]; d++) {
+      cont.appendChild(opcion(etiquetaDia(d), rut.dia === d, (function (n) {
+        return function () { rut.dia = n; rutinaMarcar(); pintarRutina(); };
+      })(d)));
+    }
+  }
+  SESIONES_POR_SEMANA.forEach(function (n, i) {
+    $('r-semanas').appendChild(opcion('Semana ' + (i + 1), rut.semana === i + 1, function () {
+      if (rut.semana !== i + 1) { rut.semana = i + 1; rut.dia = 1; }
+      rutinaDias(); rutinaMarcar(); pintarRutina();
+    }));
+  });
+
+  function irACargar(semana, dia) {
+    if (state.done) $('again').click();
+    state.semana = semana; state.dia = dia;
+    construirDias(); actualizarPresionados(); sync();
+    showView('cargar');
+  }
+
+  // ---------- Pesos del gimnasio ----------
+  // Se guardan solo en el celular de cada jugadora (localStorage): no van al Google Sheets.
+  // Formato: { "Sentadilla": [ { s: semana, d: dia, k: [20, 20, 22.5], r: ['10', '8', '6'] }, ... ] }
+  var pesosGuardados = {};
+  function claveStorage() { return 'pesos-pretemporada:' + (state.nombre || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function cargarPesos() {
+    pesosGuardados = {};
+    if (!state.nombre || !state.nombre.trim()) return;
+    try { pesosGuardados = JSON.parse(localStorage.getItem(claveStorage()) || '{}') || {}; } catch (err) { pesosGuardados = {}; }
+    pintarRutina();
+  }
+  function ordenSesion(s, d) { return s * 10 + d; }
+  function pesoPrevio(n) {
+    var lista = pesosGuardados[n] || [], mejor = null, ahora = ordenSesion(rut.semana, rut.dia);
+    lista.forEach(function (x) {
+      var o = ordenSesion(x.s, x.d);
+      if (o < ahora && (!mejor || o > ordenSesion(mejor.s, mejor.d))) mejor = x;
+    });
+    return mejor;
+  }
+  function pesoDeHoy(n) {
+    return (pesosGuardados[n] || []).filter(function (x) { return x.s === rut.semana && x.d === rut.dia; })[0] || null;
+  }
+  function guardarPesoLocal(n, kilos, reps) {
+    try { pesosGuardados = JSON.parse(localStorage.getItem(claveStorage()) || '{}') || {}; } catch (err) { pesosGuardados = {}; }
+    var lista = (pesosGuardados[n] || []).filter(function (x) { return !(x.s === rut.semana && x.d === rut.dia); });
+    lista.push({ s: rut.semana, d: rut.dia, k: kilos, r: reps });
+    pesosGuardados[n] = lista;
+    localStorage.setItem(claveStorage(), JSON.stringify(pesosGuardados));
+  }
+  // Repeticiones que pedía el ejercicio ese día (se guardan solas, la jugadora no las escribe).
+  function repsDe(e) {
+    var d = e.d || '', m = d.match(/^(\d+)\s+series?\s+de\s+(.+)$/i), t;
+    function limpio(x) { return x.replace(/\s*\(.*?\)/g, '').trim(); }
+    if (m) { t = limpio(m[2]); var a = []; for (var i = 0; i < Number(m[1]); i++) a.push(t); return a; }
+    if (/^Series:/i.test(d)) return d.replace(/^Series:\s*/i, '').split(' - ').map(limpio);
+    return null;
+  }
+  function textoSerie(k, r) {
+    var kk = (k === null || k === undefined) ? '-' : String(k).replace('.', ',');
+    return r ? r + ' × ' + kk + ' kg' : kk + ' kg';
+  }
+  function seriesDe(e) {
+    var d = e.d || '', m = d.match(/^(\d)\s+series?/i);
+    if (m) return Math.min(6, Number(m[1]));
+    if (/^Series:/i.test(d)) return Math.min(6, d.split('-').length);
+    return 3;
+  }
+  function cajaPeso(e) {
+    var det = document.createElement('details'); det.className = 'r-peso';
+    var su = document.createElement('summary'); su.textContent = 'Anotar peso'; det.appendChild(su);
+    var box = document.createElement('div'); box.className = 'r-peso-box';
+    var prev = pesoPrevio(e.n);
+    if (prev) {
+      var pp = document.createElement('p'); pp.className = 'r-peso-prev';
+      pp.textContent = 'Última vez (Semana ' + prev.s + ', Día ' + prev.d + '): ' + prev.k.map(function (k, i) { return textoSerie(k, prev.r ? prev.r[i] : null); }).join(' · ');
+      box.appendChild(pp);
+    }
+    var hoy = pesoDeHoy(e.n);
+    var fila = document.createElement('div'); fila.className = 'r-peso-row';
+    function campo(i) {
+      var lb = document.createElement('label'); lb.textContent = 'Serie ' + (i + 1) + ' (kg)';
+      var inp = document.createElement('input'); inp.type = 'number'; inp.inputMode = 'decimal';
+      inp.min = '0'; inp.max = '500'; inp.step = '0.5';
+      if (hoy && hoy.k[i] !== null && hoy.k[i] !== undefined) inp.value = hoy.k[i];
+      lb.appendChild(inp); fila.appendChild(lb);
+    }
+    for (var i = 0; i < Math.max(seriesDe(e), hoy ? hoy.k.length : 0); i++) campo(i);
+    box.appendChild(fila);
+    var acc = document.createElement('div'); acc.className = 'r-peso-acc';
+    var mas = document.createElement('button'); mas.type = 'button'; mas.className = 'sec'; mas.textContent = '+ serie';
+    mas.addEventListener('click', function () { if (fila.children.length < 6) campo(fila.children.length); });
+    var gu = document.createElement('button'); gu.type = 'button'; gu.textContent = 'Guardar';
+    var msg = document.createElement('span'); msg.className = 'r-peso-msg'; msg.setAttribute('role', 'status');
+    gu.addEventListener('click', function () {
+      var series = Array.prototype.map.call(fila.querySelectorAll('input'), function (x) { return x.value === '' ? null : Number(x.value); });
+      if (!state.nombre || !state.nombre.trim()) { msg.textContent = 'Escribí tu nombre arriba.'; return; }
+      if (!series.some(function (x) { return x !== null && x >= 0 && x <= 500; })) { msg.textContent = 'Poné al menos un peso.'; return; }
+      try { guardarPesoLocal(e.n, series, repsDe(e)); msg.textContent = 'Guardado en tu celular ✓'; }
+      catch (err) { msg.textContent = 'No se pudo guardar en este navegador.'; }
+    });
+    acc.appendChild(mas); acc.appendChild(gu); acc.appendChild(msg);
+    box.appendChild(acc); det.appendChild(box);
+    return det;
+  }
+
+  function pintarRutina() {
+    var cont = $('r-detalle');
+    cont.textContent = '';
+    if (rutinaError || !RUTINAS) {
+      var c0 = document.createElement('p');
+      c0.className = 'r-vacio';
+      c0.textContent = rutinaError ? 'No se pudo cargar la rutina. Probá de nuevo en un rato.' : 'Cargando la rutina...';
+      cont.appendChild(c0);
+      return;
+    }
+    var r = RUTINAS[rut.semana + '.' + rut.dia];
+    if (!r) {
+      var v = document.createElement('p');
+      v.className = 'r-vacio';
+      v.textContent = 'La rutina de la Semana ' + rut.semana + ', ' + etiquetaDia(rut.dia) + ' todavía no está cargada.';
+      cont.appendChild(v);
+      return;
+    }
+    var card = document.createElement('div');
+    card.className = 'r-card';
+    var t = document.createElement('h3');
+    t.className = 'r-title';
+    t.textContent = 'Semana ' + rut.semana + ' · ' + etiquetaDia(rut.dia);
+    var m = document.createElement('p');
+    m.className = 'r-meta';
+    m.textContent = [r.foco, r.duracion].filter(Boolean).join(' · ');
+    m.hidden = !m.textContent;
+    card.appendChild(t); card.appendChild(m);
+    if (r.ejemplo) {
+      var ej = document.createElement('p');
+      ej.className = 'r-ej';
+      ej.textContent = 'Ejemplo de muestra: acá va la rutina real de esta sesión.';
+      card.appendChild(ej);
+    }
+    var n = 0;
+    function ejercicio(e, conPeso, macro) {
+      n++;
+      var li = document.createElement('li');
+      var num = document.createElement('span'); num.className = 'r-n'; num.textContent = n;
+      var tx = document.createElement('span');
+      var a = document.createElement('span'); a.className = 'r-name'; a.textContent = e.n;
+      var d = document.createElement('span'); d.className = 'r-det'; d.textContent = e.d || '';
+      tx.appendChild(a); tx.appendChild(d);
+      if (e.nota) { var no = document.createElement('span'); no.className = 'r-nota'; no.textContent = e.nota; tx.appendChild(no); }
+      if (e.tip) {
+        var det = document.createElement('details'); det.className = 'r-tip';
+        var su = document.createElement('summary'); su.textContent = 'Tips';
+        det.appendChild(su);
+        String(e.tip).split('\n').forEach(function (linea) {
+          var pp = document.createElement('p'); pp.textContent = linea; det.appendChild(pp);
+        });
+        tx.appendChild(det);
+      }
+      if (e.micro) { var mi = document.createElement('span'); mi.className = 'r-micro'; mi.textContent = 'Micropausa: ' + e.micro; tx.appendChild(mi); }
+      if (macro) { var ma = document.createElement('span'); ma.className = 'r-micro'; ma.textContent = 'Macropausa: ' + macro; tx.appendChild(ma); }
+      li.appendChild(num); li.appendChild(tx);
+      var enlace = '';
+      var vs = (e.vs || (e.v ? [e.v] : [])).filter(function (u) { return /^https?:\/\//i.test(u); });
+      if (vs.length > 1) {
+        var fila = document.createElement('span'); fila.className = 'r-videos';
+        vs.forEach(function (u, i) {
+          var a2 = document.createElement('a');
+          a2.className = 'r-video'; a2.href = u; a2.target = '_blank'; a2.rel = 'noopener noreferrer';
+          a2.textContent = 'Ver video ' + (i + 1);
+          a2.setAttribute('aria-label', 'Ver video ' + (i + 1) + ' de ' + e.n);
+          fila.appendChild(a2);
+        });
+        li.appendChild(fila);
+      } else if (vs.length === 1) {
+        enlace = vs[0];
+      }
+      if (enlace) {
+        var vl = document.createElement('a');
+        vl.className = 'r-video'; vl.href = enlace; vl.target = '_blank'; vl.rel = 'noopener noreferrer';
+        vl.textContent = 'Ver técnica';
+        vl.setAttribute('aria-label', 'Ver técnica de ' + e.n);
+        li.appendChild(vl);
+      }
+      if (conPeso) li.appendChild(cajaPeso(e));
+      return li;
+    }
+    var esCasa = function (t) { return /SIN ELEMENTOS/i.test(t.nombre); };
+    var hayCasa = (r.tipos || []).some(esCasa);
+    if (hayCasa) {
+      var modo = document.createElement('div'); modo.className = 'r-modo';
+      var ml = document.createElement('p'); ml.className = 'sub-label'; ml.id = 'lbl-r-modo';
+      ml.textContent = '¿Dónde hacés la parte de gimnasio?';
+      var mo = document.createElement('div'); mo.className = 'opts'; mo.setAttribute('role', 'group'); mo.setAttribute('aria-labelledby', 'lbl-r-modo');
+      mo.appendChild(opcion('Con gimnasio', rut.modo === 'gym', function () { rut.modo = 'gym'; pintarRutina(); }));
+      mo.appendChild(opcion('Sin elementos', rut.modo === 'casa', function () { rut.modo = 'casa'; pintarRutina(); }));
+      modo.appendChild(ml); modo.appendChild(mo);
+      card.appendChild(modo);
+    }
+    var verGim = (r.tipos || []).some(function (t) { return t.nombre === 'GIMNASIO' && (!hayCasa || rut.modo !== 'casa'); });
+    if (verGim) {
+      var nb = document.createElement('div'); nb.className = 'r-nombre';
+      var nl = document.createElement('p'); nl.className = 'sub-label'; nl.id = 'lbl-r-nombre'; nl.textContent = 'Tu nombre (para anotar tus pesos)';
+      var ni = document.createElement('input'); ni.type = 'text'; ni.autocomplete = 'name'; ni.value = state.nombre || '';
+      ni.setAttribute('aria-labelledby', 'lbl-r-nombre'); ni.maxLength = 60;
+      ni.addEventListener('input', function () { state.nombre = ni.value; $('nombre').value = ni.value; recordarNombre(ni.value); });
+      ni.addEventListener('change', cargarPesos);
+      var np = document.createElement('p'); np.className = 'r-peso-prev';
+      np.textContent = 'Tus pesos se guardan solo en tu celular. Nadie más los ve: ni la entrenadora, ni el PF, ni tus compañeras.';
+      nb.appendChild(nl); nb.appendChild(ni); nb.appendChild(np); card.appendChild(nb);
+    }
+    (r.tipos || []).filter(function (t) {
+      if (!hayCasa) return true;
+      return rut.modo === 'casa' ? t.nombre !== 'GIMNASIO' : !esCasa(t);
+    }).forEach(function (t) {
+      if (t.nombre) {
+        var th = document.createElement('h3');
+        th.className = 'r-tipo';
+        th.textContent = t.nombre;
+        card.appendChild(th);
+      }
+      t.bloques.forEach(function (b) {
+        var sec = document.createElement('div');
+        sec.className = 'r-block';
+        if (b.nombre) {
+          var h4 = document.createElement('h4');
+          h4.textContent = b.nombre;
+          sec.appendChild(h4);
+        }
+        b.grupos.forEach(function (g) {
+          var caja = document.createElement('div');
+          if (g.etiqueta) {
+            caja.className = 'r-group';
+            var gh = document.createElement('p');
+            gh.className = 'r-group-h';
+            gh.textContent = g.etiqueta.length <= 2 ? 'Grupo ' + g.etiqueta + ' · hacelos juntos' : g.etiqueta;
+            caja.appendChild(gh);
+          }
+          var ol = document.createElement('ol');
+          ol.className = 'r-list';
+          var macroEnLinea = t.nombre === 'RESISTENCIA' && g.pausa;   // en resistencia la macropausa va en otro renglón, como la micropausa
+          g.ejercicios.forEach(function (e, i) {
+            ol.appendChild(ejercicio(e, t.nombre === 'GIMNASIO', macroEnLinea && i === g.ejercicios.length - 1 ? g.pausa : ''));
+          });
+          caja.appendChild(ol);
+          sec.appendChild(caja);
+          if (g.pausa && !macroEnLinea) {
+            var ps = document.createElement('p');
+            ps.className = 'r-pausa';
+            ps.textContent = 'Macropausa: ' + g.pausa;
+            sec.appendChild(ps);
+          }
+        });
+        card.appendChild(sec);
+      });
+    });
+    cont.appendChild(card);
+    var go = document.createElement('button');
+    go.type = 'button'; go.className = 'send r-go';
+    go.textContent = 'Cargar este entrenamiento';
+    go.addEventListener('click', function () { irACargar(rut.semana, rut.dia); });
+    cont.appendChild(go);
+  }
+  rutinaDias();
+  pintarRutina();
+  if (hayApi()) {
+    apiGet('rutina')
+      .then(function (res) { RUTINAS = res || {}; pintarRutina(); })
+      .catch(function () { rutinaError = true; pintarRutina(); });
+  } else {
+    RUTINAS = RUTINAS_EJEMPLO; pintarRutina();
+  }
+
+  // ---------- Tanque de nafta ----------
+  var NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) { if (attrs.hasOwnProperty(k)) e.setAttribute(k, attrs[k]); }
+    return e;
+  }
+  function punto(cx, cy, r, f) {
+    var a = Math.PI * (1 - f);
+    return [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+  }
+  function arco(cx, cy, r, f0, f1) {
+    var a = punto(cx, cy, r, f0), b = punto(cx, cy, r, f1);
+    return 'M' + a[0].toFixed(2) + ' ' + a[1].toFixed(2) + ' A ' + r + ' ' + r + ' 0 0 1 ' + b[0].toFixed(2) + ' ' + b[1].toFixed(2);
+  }
+  // Marcador semicircular: de vacío (izquierda) a lleno (derecha), con aguja.
+  function crearTanque(c, etiqueta) {
+    var svg = svgEl('svg', { viewBox: '0 0 ' + c.w + ' ' + c.h, role: 'img', 'aria-label': etiqueta });
+    if (c.mini) svg.setAttribute('class', 'mini');
+    var i, f0, f1, s, a, b;
+    for (i = 0; i < 4; i++) {
+      f0 = i * 0.25 + 0.006; f1 = (i + 1) * 0.25 - 0.006;
+      s = svgEl('path', { d: arco(c.cx, c.cy, c.r, f0, f1), 'stroke-width': c.sw, class: 'g-seg g-s' + i });
+      svg.appendChild(s);
+    }
+    if (!c.mini) {
+      for (i = 0; i <= 4; i++) {
+        a = punto(c.cx, c.cy, c.r - c.sw / 2 - 4, i / 4);
+        b = punto(c.cx, c.cy, c.r - c.sw / 2 - 12, i / 4);
+        svg.appendChild(svgEl('line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), class: 'g-tick' }));
+      }
+      var t1 = svgEl('text', { x: c.cx - c.r, y: c.cy + 28, 'text-anchor': 'middle', class: 'g-txt' });
+      t1.textContent = 'VACÍO';
+      var t2 = svgEl('text', { x: c.cx + c.r, y: c.cy + 28, 'text-anchor': 'middle', class: 'g-txt' });
+      t2.textContent = 'LLENO';
+      svg.appendChild(t1); svg.appendChild(t2);
+    }
+    var needle = svgEl('g', { class: 'needle' });
+    needle.style.transformOrigin = c.cx + 'px ' + c.cy + 'px';
+    needle.style.transform = 'rotate(-90deg)';
+    needle.appendChild(svgEl('polygon', {
+      points: (c.cx - c.nw) + ',' + c.cy + ' ' + (c.cx + c.nw) + ',' + c.cy + ' ' + c.cx + ',' + (c.cy - c.nl),
+      class: 'g-needle'
+    }));
+    svg.appendChild(needle);
+    svg.appendChild(svgEl('circle', { cx: c.cx, cy: c.cy, r: c.hub, class: 'g-needle' }));
+    svg.appendChild(svgEl('circle', { cx: c.cx, cy: c.cy, r: c.hub / 3, class: 'g-hub-in' }));
+    return {
+      svg: svg,
+      mover: function (fr) {
+        fr = Math.max(0, Math.min(1, fr));
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { needle.style.transform = 'rotate(' + (-90 + 180 * fr).toFixed(1) + 'deg)'; });
+        });
+      }
+    };
+  }
+  var CFG_GRANDE = { w: 300, h: 190, cx: 150, cy: 150, r: 115, sw: 20, nl: 100, nw: 6, hub: 11 };
+
+  var DEMO = [
+    { nombre: 'Lucía Pérez', estrellas: 9 },
+    { nombre: 'Martina Gómez', estrellas: 5 },
+    { nombre: 'Sofía Rossi', estrellas: 0 }
+  ];
+  function sinAcentos(s) {
+    return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  function cargarBoard() {
+    $('board-status').textContent = 'Cargando…';
+    $('board-preview').hidden = true;
+    if (hayApi()) {
+      apiGet('estrellas')
+        .then(function (lista) { pintarTanque(lista || [], false); })
+        .catch(function () {
+          $('board-status').textContent = 'No se pudo cargar el tanque. Probá de nuevo en un rato.';
+        });
+    } else {
+      pintarTanque(DEMO, true);
+    }
+  }
+  function pintarTanque(lista, demo) {
+    $('board-preview').hidden = !demo;
+    var total = 0;
+    lista.forEach(function (j) { total += Math.min(j.estrellas, ESTIMULOS); });
+    var fr = Math.min(1, total / (ESTIMULOS * JUGADORAS));
+    var pct = Math.round(fr * 100);
+
+    var g = crearTanque(CFG_GRANDE, 'Tanque del equipo: ' + pct + '% lleno');
+    var cont = $('tank-big');
+    cont.textContent = '';
+    cont.appendChild(g.svg);
+    g.mover(fr);
+    $('board-status').textContent = lista.length ? '' : 'El tanque está vacío. ¡Que sea la primera en cargar!';
+
+    var ul = $('board-list');
+    ul.textContent = '';
+    var yo = sinAcentos(state.nombre);
+    lista.forEach(function (j) {
+      var esYo = yo && sinAcentos(j.nombre) === yo;
+      var li = document.createElement('li');
+      li.className = 'p' + (esYo ? ' me' : '');
+      var n = document.createElement('span');
+      n.className = 'p-name';
+      n.textContent = j.nombre + (esYo ? ' (vos)' : '');
+      var c = document.createElement('span');
+      c.className = 'p-count';
+      c.textContent = j.estrellas;
+      c.setAttribute('aria-label', j.estrellas + (j.estrellas === 1 ? ' estrella' : ' estrellas'));
+      li.appendChild(n);
+      li.appendChild(c);
+      if (j.estrellas > 0) {
+        var s = document.createElement('span');
+        s.className = 'p-stars';
+        s.setAttribute('aria-hidden', 'true');
+        var tope = Math.min(j.estrellas, 30);
+        s.textContent = new Array(tope + 1).join('★') + (j.estrellas > 30 ? ' +' + (j.estrellas - 30) : '');
+        li.appendChild(s);
+      } else {
+        var z = document.createElement('span');
+        z.className = 'p-none';
+        z.textContent = 'Todavía sin estrellas';
+        li.appendChild(z);
+      }
+      ul.appendChild(li);
+    });
+  }
+
+  $('send').addEventListener('click', function () {
+    if (faltante().length) return;
+    mostrarError('');
+    var btn = $('send');
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    var payload = {
+      nombre: state.nombre,
+      semana: state.semana,
+      dia: state.dia,
+      hizo: state.hizo === true,
+      pse: state.hizo ? state.pse : null,
+      comentario: $('nota').value.trim()
+    };
+    function fin() { btn.textContent = 'Enviar registro'; sync(); }
+
+    if (hayApi()) {
+      apiPost(payload)
+        .then(function (res) { fin(); terminado(res, false); })
+        .catch(function (err) {
+          fin();
+          var m = (err && err.message) ? err.message.replace(/^Error:\s*/, '') : '';
+          if (!m || /fetch|network|json/i.test(m)) m = 'No se pudo guardar. Revisá la conexión y probá de nuevo.';
+          mostrarError(m);
+        });
+    } else {
+      // Fuera de Apps Script (vista previa): no guarda nada.
+      setTimeout(function () { fin(); terminado({ actualizado: false }, true); }, 500);
+    }
+  });
+
+  $('again').addEventListener('click', function () {
+    state.semana = 0; state.dia = 0; state.hizo = null; state.pse = null;
+    document.querySelectorAll('input[name="hizo"], input[name="pse"]').forEach(function (r) { r.checked = false; });
+    document.querySelectorAll('.is-on').forEach(function (n) { n.classList.remove('is-on'); });
+    $('nota').value = '';
+    $('step-pse').hidden = true; $('step-nota').hidden = true;
+    state.done = false;
+    showView('cargar');
+    construirDias(); actualizarPresionados(); sync();
+  });
+
+  construirDias();
+  sync();
+  showView('rutina');   // la app abre en la Rutina; después viene Cargar mi día
+})();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
